@@ -1,17 +1,23 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+import os
 
 st.set_page_config(page_title="F1 Racing Analytics", layout="wide")
 
+# Data files live in the repo root, one level above this script's folder.
+# Build the path relative to this file's location so it works no matter
+# what directory Streamlit Cloud runs the app from.
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+
 @st.cache_data
 def load_data():
-    races = pd.read_csv("../races.csv")
-    results = pd.read_csv("../race_results.csv")
-    quali = pd.read_csv("../qualifying_results.csv")
-    pitstops = pd.read_csv("../pitstops.csv")
-    constructors = pd.read_csv("../constructors.csv")
-    drivers = pd.read_csv("../drivers.csv")
+    races = pd.read_csv(os.path.join(DATA_DIR, "races.csv"))
+    results = pd.read_csv(os.path.join(DATA_DIR, "race_results.csv"))
+    quali = pd.read_csv(os.path.join(DATA_DIR, "qualifying_results.csv"))
+    pitstops = pd.read_csv(os.path.join(DATA_DIR, "pitstops.csv"))
+    constructors = pd.read_csv(os.path.join(DATA_DIR, "constructors.csv"))
+    drivers = pd.read_csv(os.path.join(DATA_DIR, "drivers.csv"))
     return races, results, quali, pitstops, constructors, drivers
 
 races, results, quali, pitstops, constructors, drivers = load_data()
